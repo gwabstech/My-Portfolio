@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom'
-import { useDocumentTitle } from '../lib/seo.js'
+import { useDocumentTitle, useNoIndex } from '../lib/seo.js'
 import { caseStudies, getCaseStudy } from '../data/caseStudies.js'
 import { solutions } from '../data/solutions.js'
 import LivePreview from '../components/LivePreview.jsx'
@@ -40,6 +40,7 @@ export default function CaseStudyDetail() {
   const { slug } = useParams()
   const study = getCaseStudy(slug)
   useDocumentTitle(study ? study.title : 'Case study not found')
+  useNoIndex(!study)
 
   if (!study) {
     return (

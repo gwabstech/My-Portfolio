@@ -1,12 +1,14 @@
 import { useEffect } from 'react'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { ThemeProvider } from './lib/theme.jsx'
+import { useCanonical } from './lib/seo.js'
 import Nav from './components/Nav.jsx'
 import Footer from './components/Footer.jsx'
 import QuickConnectLauncher from './components/QuickConnectLauncher.jsx'
 
 function HashScrollHandler() {
   const { pathname, hash } = useLocation()
+  useCanonical(pathname)
   useEffect(() => {
     if (hash) {
       const id = hash.replace('#', '')
