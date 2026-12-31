@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
-import { useDocumentTitle } from '../lib/seo.js'
+import { useDocumentTitle, useNoIndex } from '../lib/seo.js'
 import ParticleGridBackground from '../components/ParticleGridBackground.jsx'
 
 export default function NotFound() {
   useDocumentTitle('Page not found')
+  useNoIndex(true)
   return (
     <main className="relative pt-36 pb-28 container mx-auto px-6 text-center overflow-hidden">
       <ParticleGridBackground />
